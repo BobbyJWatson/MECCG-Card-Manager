@@ -4,7 +4,6 @@ const fs = require('fs');
 const XLSX = require('xlsx');
 
 const CARDS_DB_PATH = path.join(__dirname, 'data', 'cards-database.json');
-const INITIAL_COLLECTION_PATH = path.join(__dirname, 'data', 'initial-collection.json');
 
 // Card illustrations live inside this app's own folder, in images/en-remaster/<set>/<CardName>.jpg.
 // When the app is packaged with `npm run dist`, that folder is copied into the
@@ -35,13 +34,8 @@ function getUserCollectionPath() {
 function ensureCollectionFile() {
   const target = getUserCollectionPath();
   if (!fs.existsSync(target)) {
-    // First run: seed with the collection imported from the original web app.
-    try {
-      const initial = fs.readFileSync(INITIAL_COLLECTION_PATH, 'utf-8');
-      fs.writeFileSync(target, initial, 'utf-8');
-    } catch (e) {
-      fs.writeFileSync(target, '{}', 'utf-8');
-    }
+    // First run: start from an empty collection (0 owned cards).
+    fs.writeFileSync(target, '{}', 'utf-8');
   }
   return target;
 }
