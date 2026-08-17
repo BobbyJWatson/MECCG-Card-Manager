@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: meccg-img:;" />
+<title>MECCG Card Manager</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="appBg" class="app-bg"></div>
+
+  <div id="app">
+
+    <!-- ---------- Home screen ---------- -->
+    <section id="homeScreen" class="screen home-screen">
+      <div class="home-title">
+        <h1>Middle-earth CCG</h1>
+        <p class="subtitle" data-i18n="home_subtitle">Card Collection Tracker</p>
+      </div>
+      <div class="home-buttons-wrap">
+        <div class="home-buttons">
+          <button id="homeCollectionBtn" class="btn btn-home" data-i18n="nav_collection">Collection</button>
+          <button id="homeSummaryBtn" class="btn btn-home" data-i18n="nav_summary">Summary Global</button>
+        </div>
+        <button id="homeSettingsBtn" class="btn btn-home btn-home-settings">&#9881; <span data-i18n="nav_settings">Settings</span></button>
+      </div>
+      <p class="home-credit">Bobby J Watson Prod 2026 V1.0</p>
+    </section>
+
+    <!-- ---------- Collection screen ---------- -->
+    <section id="collectionScreen" class="screen hidden">
+      <header class="app-header">
+        <button class="back-btn" data-back>&larr; <span data-i18n="back_home">Accueil</span></button>
+        <h1>Middle-earth CCG</h1>
+        <p class="subtitle" data-i18n="home_subtitle">Card Collection Tracker</p>
+        <div class="total-badge"><span data-i18n="total_cards_label">Total Cards:</span> <span id="totalCards">0</span></div>
+      </header>
+
+      <nav id="tabs" class="tabs"></nav>
+
+      <main id="setView" class="view">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">&#128269;</span>
+            <input id="searchInput" type="text" placeholder="Search cards..." data-i18n-placeholder="search_placeholder" autocomplete="off" />
+          </div>
+          <select id="typeFilter" class="filter-select"></select>
+          <select id="alignmentFilter" class="filter-select"></select>
+          <select id="rarityFilter" class="filter-select"></select>
+        </div>
+
+        <div class="table-wrap">
+          <table id="cardsTable">
+            <thead>
+              <tr>
+                <th class="col-name" data-i18n="col_name">Name</th>
+                <th class="col-type" data-i18n="col_type">Type</th>
+                <th class="col-align" data-i18n="col_alignment">Alignment</th>
+                <th class="col-rarity" data-i18n="col_rarity">Rarity</th>
+                <th class="col-count" colspan="2" data-i18n="col_count">Count</th>
+              </tr>
+            </thead>
+            <tbody id="cardsTbody"></tbody>
+          </table>
+          <p id="emptyState" class="empty-state hidden" data-i18n="empty_state">Aucune carte ne correspond à ta recherche.</p>
+        </div>
+      </main>
+    </section>
+
+    <!-- ---------- Summary Global screen ---------- -->
+    <section id="summaryScreen" class="screen hidden">
+      <header class="app-header">
+        <button class="back-btn" data-back>&larr; <span data-i18n="back_home">Accueil</span></button>
+        <h1 data-i18n="summary_title">Summary</h1>
+        <p class="subtitle" data-i18n="summary_subtitle">Global</p>
+      </header>
+
+      <main id="summaryView" class="view">
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="stat-label" data-i18n="stat_total_dup">Total Cards (incl. duplicates)</div>
+            <div class="stat-value" id="statTotalDup">0</div>
+            <div class="stat-sub"><span class="bb-label">BB: <span id="statTotalBB">0</span></span> &nbsp; <span class="bl-label">BL: <span id="statTotalBL">0</span></span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" data-i18n="stat_unique">Unique Cards Owned</div>
+            <div class="stat-value" id="statUnique">0 / 0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" data-i18n="stat_bb">Black Border</div>
+            <div class="stat-value bb-color" id="statBB">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" data-i18n="stat_bl">Blue Border</div>
+            <div class="stat-value bl-color" id="statBL">0</div>
+          </div>
+        </div>
+
+        <div class="completion-card">
+          <div class="stat-label" data-i18n="completion_title">Overall Completion</div>
+          <div class="completion-pct" id="completionPct">0.0%</div>
+          <div class="progress-bar"><div class="progress-fill" id="completionFill"></div></div>
+        </div>
+
+        <div class="detail-card">
+          <h2 data-i18n="detail_title">Detail by Collection and Rarity</h2>
+          <table id="summaryTable">
+            <thead>
+              <tr>
+                <th data-i18n="sumcol_collection">Collection</th>
+                <th>Fixed</th>
+                <th>Common</th>
+                <th>Uncommon</th>
+                <th>Rare</th>
+                <th>Other</th>
+                <th data-i18n="sumcol_total">Total</th>
+                <th>BB</th>
+                <th>BL</th>
+                <th>%</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTbody"></tbody>
+          </table>
+        </div>
+      </main>
+    </section>
+
+    <!-- ---------- Settings screen ---------- -->
+    <section id="settingsScreen" class="screen hidden">
+      <header class="app-header">
+        <button class="back-btn" data-back>&larr; <span data-i18n="back_home">Accueil</span></button>
+        <h1 data-i18n="nav_settings">Settings</h1>
+        <p class="subtitle" data-i18n="settings_subtitle">Data &amp; app info</p>
+      </header>
+
+      <main class="view settings-view">
+        <div class="detail-card">
+          <h2 data-i18n="settings_backup_title">Sauvegarde &amp; export</h2>
+          <p class="modal-path"><span data-i18n="settings_collection_file_label">Fichier de collection :</span> <span id="settingsCollectionPath"></span></p>
+          <div class="settings-actions">
+            <button id="openFolderBtn" class="btn btn-secondary" data-i18n="btn_open_folder">Ouvrir le dossier du fichier de sauvegarde</button>
+            <button id="exportXlsBtn" class="btn">&#8595; <span data-i18n="btn_export_xls">Export Xls</span></button>
+            <button id="exportJsonBtn" class="btn btn-secondary">&#8595; <span data-i18n="btn_export_json">Export JSON</span></button>
+            <button id="importJsonBtn" class="btn btn-secondary">&#8593; <span data-i18n="btn_import_json">Import JSON</span></button>
+          </div>
+        </div>
+        <div class="detail-card">
+          <h2 data-i18n="settings_reset_title">Réinitialisation</h2>
+          <p data-i18n="settings_reset_desc">Remet à zéro les cartes possédées de ta collection, série par série ou en une seule fois. Cette action est irréversible.</p>
+          <div class="settings-actions">
+            <button id="openResetModalBtn" class="btn btn-danger" data-i18n="btn_reset_collection">Reset Collection</button>
+          </div>
+        </div>
+        <div class="detail-card">
+          <h2 data-i18n="settings_about_title">About</h2>
+          <p data-i18n-html="about_p1_html">Application de bureau pour gérer ta collection de cartes <em>Middle-earth Collectible Card Game</em>.</p>
+          <p data-i18n="about_p2">Base de données figée : 8 extensions, 1679 cartes.</p>
+          <p data-i18n-html="about_p3_html">Images des cartes issues de la base du site <a id="councilLink" class="external-link" href="https://councilofelrond.org/">councilofelrond.org</a>.</p>
+          <p data-i18n-html="about_p4_html">Cards Infos database come from <a id="jimmontanusLink" class="external-link" href="https://boardgamegeek.com/filepage/53654/meccg-card-list">jimmontanus</a> work. Thank's.</p>
+          <p data-i18n-html="about_p5_html">Write to the Author : <a id="authorEmailLink" class="external-link" href="mailto:fredfruish@gmx.com">Fred Fruish</a></p>
+        </div>
+        <div class="detail-card">
+          <h2 data-i18n="settings_language_title">Languages</h2>
+          <p data-i18n="settings_language_desc">Choisis la langue de l'application.</p>
+          <div id="languageGrid" class="language-grid"></div>
+        </div>
+        <div class="detail-card tip-card">
+          <p data-i18n="settings_tip_f11">Tips - F11 reduce window</p>
+        </div>
+      </main>
+    </section>
+
+  </div>
+
+  <div id="cardModal" class="modal-overlay hidden">
+    <div class="modal card-modal">
+      <button id="closeCardModalBtn" class="modal-close" aria-label="Fermer" data-i18n-aria="modal_close_aria">&times;</button>
+      <div class="card-modal-body">
+        <div class="card-modal-info">
+          <h2 id="cardModalName"></h2>
+          <div class="card-modal-grid">
+            <div>
+              <div class="stat-label" data-i18n="col_type">Type</div>
+              <div class="card-modal-field" id="cardModalType"></div>
+            </div>
+            <div>
+              <div class="stat-label" data-i18n="col_alignment">Alignment</div>
+              <div class="card-modal-field" id="cardModalAlignment"></div>
+            </div>
+            <div>
+              <div class="stat-label" data-i18n="col_rarity">Rarity</div>
+              <div class="card-modal-field" id="cardModalRarity"></div>
+            </div>
+            <div>
+              <div class="stat-label" data-i18n="modal_set_label">Set</div>
+              <div class="card-modal-field" id="cardModalSet"></div>
+            </div>
+          </div>
+          <div class="stat-label" data-i18n="modal_artist_label">Artist</div>
+          <div class="card-modal-field" id="cardModalArtist"></div>
+
+          <hr class="modal-sep" />
+
+          <div class="stat-label"><span data-i18n="modal_card_text_label">Card Text</span> <span id="cardModalTextNote" class="text-lang-note" data-i18n="modal_card_text_english_note"></span></div>
+          <p class="card-modal-text" id="cardModalText"></p>
+
+          <hr class="modal-sep" />
+
+          <div class="stat-label" data-i18n="modal_in_collection_label">In Collection</div>
+          <div class="counters card-modal-counters">
+            <div class="counter">
+              <span class="counter-label bb">BB</span>
+              <button class="dec" data-field="bb">−</button>
+              <span class="counter-value bb-value">0</span>
+              <button class="inc" data-field="bb">+</button>
+            </div>
+            <div class="counter">
+              <span class="counter-label bl">BL</span>
+              <button class="dec" data-field="bl">−</button>
+              <span class="counter-value bl-value">0</span>
+              <button class="inc" data-field="bl">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-modal-image-wrap">
+          <img id="cardModalImage" class="card-modal-image" alt="" />
+          <div id="cardModalNoImage" class="card-modal-no-image hidden" data-i18n="modal_no_image">Image non disponible</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="imageLightbox" class="lightbox-overlay hidden">
+    <img id="lightboxImage" class="lightbox-image" alt="" />
+  </div>
+
+  <div id="resetModal" class="modal-overlay hidden">
+    <div class="modal reset-modal">
+      <button id="closeResetModalBtn" class="modal-close" aria-label="Fermer" data-i18n-aria="modal_close_aria">&times;</button>
+      <h2 data-i18n="btn_reset_collection">Reset Collection</h2>
+      <p data-i18n="reset_modal_desc">Choisis une série à remettre à zéro, ou réinitialise-les toutes d'un coup.</p>
+      <div id="resetSeriesList" class="reset-series-list"></div>
+      <hr class="modal-sep" />
+      <button id="resetAllSeriesBtn" class="btn btn-danger reset-all-btn" data-i18n="btn_reset_all_series">Reset all series</button>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-overlay hidden">
+    <div class="modal confirm-modal">
+      <p id="confirmModalText" class="confirm-modal-text"></p>
+      <div class="confirm-modal-actions">
+        <button id="confirmModalCancelBtn" class="btn btn-secondary" data-i18n="confirm_cancel">Cancel</button>
+        <button id="confirmModalOkBtn" class="btn btn-danger" data-i18n="confirm_confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="i18n.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

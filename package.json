@@ -1,0 +1,47 @@
+{
+  "name": "meccg-card-manager",
+  "version": "1.0.0",
+  "description": "Middle-earth CCG - Gestionnaire de collection de cartes (application de bureau)",
+  "main": "main.js",
+  "author": "Frédéric",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win zip"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "build": {
+    "appId": "com.fruish.meccgcardmanager",
+    "productName": "MECCG Card Manager",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "i18n.js",
+      "style.css",
+      "data/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": ["zip", "portable"],
+      "icon": "assets/icon.ico"
+    },
+    "extraResources": [
+      {
+        "from": "images/en-remaster",
+        "to": "images"
+      }
+    ],
+    "directories": {
+      "output": "release"
+    }
+  }
+}
